@@ -1,0 +1,36 @@
+<h2 class="mb-4 text-center">Sign Up</h2>
+
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "mx-auto", style: "max-width: 500px;" }) do |f| %>
+  <%= render "users/shared/error_messages", resource: resource %>
+
+  <div class="mb-3">
+    <%= f.label :email, "Email Address", class: "form-label" %>
+    <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control", placeholder: "Enter your email" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :role, "Select Role", class: "form-label" %>
+    <%= f.select :role, User::ROLE, {}, { class: "form-select", autocomplete: "role" } %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :password, class: "form-label" %>
+    <% if @minimum_password_length %>
+      <div class="form-text mb-1">Minimum <%= @minimum_password_length %> characters</div>
+    <% end %>
+    <%= f.password_field :password, autocomplete: "new-password", class: "form-control", placeholder: "Enter password" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :password_confirmation, "Confirm Password", class: "form-label" %>
+    <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control", placeholder: "Re-enter password" %>
+  </div>
+
+  <div class="d-grid mb-3">
+    <%= f.submit "Create Account", class: "btn btn-success btn-lg" %>
+  </div>
+<% end %>
+
+<div class="text-center">
+  <%= render "users/shared/links" %>
+</div>

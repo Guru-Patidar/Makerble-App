@@ -1,0 +1,56 @@
+<h2 class="text-center my-4">Register New Patient</h2>
+
+<%= form_with model: @patient, local: true do |form| %>
+  <div class="container">
+    <div class="card shadow-sm p-4">
+      <div class="form-group mb-3">
+        <%= form.label :name, class: "form-label" %>
+        <%= form.text_field :name, class: "form-control", required: true %>
+      </div>
+
+      <div class="form-group mb-3">
+        <%= form.label :email, class: "form-label" %>
+        <%= form.email_field :email, class: "form-control", required: true %>
+      </div>
+
+      <div class="form-group mb-3">
+        <%= form.label :date_of_birth, class: "form-label" %>
+        <%= form.date_field :date_of_birth, class: "form-control", required: true %>
+      </div>
+
+      <div class="form-group mb-3">
+        <%= form.label :gender, class: "form-label" %>
+        <%= form.select :gender, ['Male', 'Female', 'Other'], prompt: 'Select Gender', class: "form-control", required: true %>
+      </div>
+
+      <div class="form-group mb-3">
+        <%= form.label :mobile_number, class: "form-label" %>
+        <%= form.text_field :mobile_number, class: "form-control", required: true %>
+      </div>
+
+      <div class="form-group mb-3">
+        <%= form.label :address, class: "form-label" %>
+        <%= form.text_area :address, class: "form-control", rows: 3, required: true %>
+      </div>
+
+      <div class="form-group mb-3">
+        <%= form.label :appointment_date, class: "form-label" %>
+        <%= form.date_field :appointment_date, class: "form-control", required: true %>
+      </div>
+
+      <div class="form-group mb-3">
+        <%= form.label :notes, class: "form-label" %>
+        <%= form.text_area :notes, class: "form-control", rows: 3 %>
+      </div>
+
+      <div class="form-group mb-3">
+        <%= form.label :doctor_id, 'Assign to Doctor', class: "form-label" %>
+        <%= form.collection_select :doctor_id, User.where(role: 'Doctor'), :id, :email, prompt: "Select Doctor", class: "form-control", required: true %>
+      </div>
+
+      <div class="form-actions text-center mt-4">
+        <%= form.submit "Create Patient", class: "btn btn-primary btn-lg" %>
+      </div>
+    </div>
+  </div>
+<% end %>

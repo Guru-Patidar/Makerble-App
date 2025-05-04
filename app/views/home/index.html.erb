@@ -1,0 +1,82 @@
+<div class="container py-4">
+
+  <h1 class="text-center text-primary mb-4">Welcome <%= current_user&.role %> to Makerble App</h1>
+
+  <% if current_user.doctor? %>
+
+    <!-- Daily Chart -->
+    <div class="card shadow-sm p-4 mb-4">
+      <h2 class="text-secondary">📅 Daily Patient Registrations</h2>
+      <%= line_chart @daily_patient_counts, xtitle: "Date", ytitle: "Patients", library: {backgroundColor: "#fff"} %>
+    </div>
+
+    <!-- Cumulative Chart -->
+    <div class="card shadow-sm p-4 mb-4">
+      <h2 class="text-secondary">📈 Total Patient Registrations</h2>
+      <%= line_chart @incremental_counts, xtitle: "Date", ytitle: "Total Patients", library: {backgroundColor: "#fff"} %>
+    </div>
+
+    <!-- Filter Form -->
+    <div class="card shadow-sm p-4 mb-4">
+      <h2 class="text-secondary">📆 Filter by Appointment Date</h2>
+      <%= form_with url: root_path, method: :get, local: true do %>
+        <div class="d-flex gap-3">
+          <div class="mb-3">
+            <label>From:</label>
+            <%= date_field_tag :start_date, params[:start_date], class: "form-control" %>
+          </div>
+          <div class="mb-3">
+            <label>To:</label>
+            <%= date_field_tag :end_date, params[:end_date], class: "form-control" %>
+          </div>
+          <div class="align-self-center">
+            <%= submit_tag "Filter", class: "btn btn-primary" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Patients Table -->
+    <div class="card shadow-sm p-4 mb-4">
+      <h2 class="text-secondary">🧾 All Registered Patients</h2>
+
+      <table class="table table-striped mt-3">
+        <thead class="table-light">
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Gender</th>
+            <th>Mobile</th>
+            <th>Appointment Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @patients.each do |patient| %>
+            <tr>
+              <td><%= patient.name %></td>
+              <td><%= patient.email %></td>
+              <td><%= patient.gender %></td>
+              <td><%= patient.mobile_number %></td>
+              <td><%= patient.appointment_date.strftime("%Y-%m-%d") %></td>
+              <td>
+                <%= link_to 'Show', patient_path(patient), class: "btn btn-link p-0" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+
+      <!-- Pagination -->
+      <div class="text-center">
+        <%= paginate @patients %>
+      </div>
+    </div>
+
+  <% else %>
+    <p class="alert alert-danger mt-3">
+      Welcome to the system.
+    </p>
+  <% end %>
+
+</div>

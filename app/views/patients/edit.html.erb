@@ -1,0 +1,63 @@
+<h1 class="text-center my-4">Edit Patient</h1>
+
+<%= form_with(model: @patient, local: true) do |form| %>
+  <div class="container">
+    <div class="card p-4 mb-4 shadow-sm">
+      <div class="form-group">
+        <%= form.label :name, class: "form-label" %>
+        <%= form.text_field :name, class: "form-control" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :email, class: "form-label" %>
+        <%= form.email_field :email, class: "form-control" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :date_of_birth, class: "form-label" %>
+        <%= form.date_field :date_of_birth, class: "form-control" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :gender, class: "form-label" %>
+        <%= form.select :gender, ['Male', 'Female', 'Other'], selected: @patient.gender, class: "form-control" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :mobile_number, class: "form-label" %>
+        <%= form.text_field :mobile_number, class: "form-control" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :address, class: "form-label" %>
+        <%= form.text_area :address, class: "form-control" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :appointment_date, class: "form-label" %>
+        <%= form.date_field :appointment_date, class: "form-control" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :notes, class: "form-label" %>
+        <%= form.text_area :notes, class: "form-control" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :doctor_id, "Assigned Doctor", class: "form-label" %>
+        <%= form.collection_select :doctor_id, User.where(role: 'Doctor'), :id, :email, prompt: "Select Doctor", class: "form-control" %>
+      </div>
+
+      <div class="form-group text-center">
+        <%= form.submit "Update Patient", class: "btn btn-primary" %>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<div class="text-center mt-4">
+  <%= link_to "Back to List", patients_path, class: "btn btn-secondary" %>
+</div>
+
+<%= javascript_include_tag 'https://unpkg.com/aos@2.3.1/dist/aos.js' %>
+<%= javascript_tag "AOS.init();", defer: true %>

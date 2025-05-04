@@ -1,0 +1,34 @@
+<h2>Sign Up</h2>
+
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+  <%= render "users/shared/error_messages", resource: resource %>
+
+  <div class="form-group">
+    <%= f.label :email, "Email Address" %><br>
+    <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :role, "Select Role" %><br>
+    <%= f.select :role, User::ROLE, {}, { class: "form-control", autocomplete: "role" } %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :password %>
+    <% if @minimum_password_length %>
+      <small>(<%= @minimum_password_length %> characters minimum)</small>
+    <% end %><br>
+    <%= f.password_field :password, autocomplete: "new-password", class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :password_confirmation, "Confirm Password" %><br>
+    <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control" %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit "Sign Up", class: "btn" %>
+  </div>
+<% end %>
+
+<%= render "users/shared/links" %>

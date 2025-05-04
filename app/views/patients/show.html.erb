@@ -1,0 +1,26 @@
+<h1 class="text-center my-4 animated fadeIn">Patient Details</h1>
+
+<div class="container">
+  <div class="card shadow-sm p-4 mb-4 animate__animated animate__fadeInUp">
+    <p><strong>Name:</strong> <%= @patient.name %></p>
+    <p><strong>Email:</strong> <%= @patient.email %></p>
+    <p><strong>Date of Birth:</strong> <%= @patient.date_of_birth %></p>
+    <p><strong>Gender:</strong> <%= @patient.gender %></p>
+    <p><strong>Mobile Number:</strong> <%= @patient.mobile_number %></p>
+    <p><strong>Address:</strong> <%= @patient.address %></p>
+    <p><strong>Appointment Date:</strong> <%= @patient.appointment_date %></p>
+    <p><strong>Notes:</strong> <%= @patient.notes %></p>
+    <p><strong>Assigned Doctor:</strong> <%= @patient.doctor.email %></p>  <!-- Access doctor's email via @patient.doctor -->
+  </div>
+
+  <% if current_user.receptionist? %>
+    <div class="text-center mt-4">
+      <%= link_to 'Edit', edit_patient_path(@patient), class: "btn btn-primary mr-2" %>
+      <%= link_to 'Back to List', patients_path, class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>
+
+<!-- Optional: Include AOS library for more animations -->
+<%= javascript_include_tag 'https://unpkg.com/aos@2.3.1/dist/aos.js' %>
+<%= javascript_tag "AOS.init();", defer: true %>

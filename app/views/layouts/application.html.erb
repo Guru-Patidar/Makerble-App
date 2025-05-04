@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Makerble App" %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <!-- Bootstrap Styles -->
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+
+    <!-- JavaScript -->
+    <%= javascript_importmap_tags %>
+    <%= javascript_include_tag "Chart.bundle" %>
+    <%= javascript_include_tag "chartkick" %>
+  </head>
+
+  <body class="bg-light">
+    <!-- Header -->
+    <header class="bg-primary text-white d-flex justify-content-between align-items-center px-4 py-3 mb-4">
+      <div class="fw-bold fs-4">Makerble App</div>
+      <div>
+        <% if current_user.present? %>
+          <% if current_user.receptionist? %>
+            <%= link_to "Patients", patients_path, class: "btn btn-outline-light me-2" %>
+          <% end %>
+          <%= button_to "Sign Out", destroy_user_session_path,
+                        method: :delete,
+                        form: { class: "d-inline" },
+                        class: "btn btn-danger",
+                        data: { turbo: false } %>
+        <% else %>
+          <%= link_to "Sign In", new_user_session_path, class: "btn btn-outline-light me-2" %>
+          <%= link_to "Sign Up", new_user_registration_path, class: "btn btn-warning" %>
+        <% end %>
+      </div>
+    </header>
+
+    <!-- Flash Messages -->
+    <% if notice %>
+      <div class="alert alert-success text-center mx-3"><%= notice %></div>
+    <% end %>
+    <% if alert %>
+      <div class="alert alert-danger text-center mx-3"><%= alert %></div>
+    <% end %>
+
+    <!-- Main Content -->
+    <main class="container bg-white p-4 rounded shadow-sm">
+      <%= yield %>
+    </main>
+  </body>
+</html>
